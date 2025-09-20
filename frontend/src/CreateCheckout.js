@@ -12,7 +12,7 @@ export default function CreateCheckout() {
       const res = await fetch("http://localhost:8000/create-checkout-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: 500, currency: "usd" }), 
+        body: JSON.stringify({ amount: 500, currency: "usd" }),
       });
       const data = await res.json();
       if (!data.id) throw new Error("No session id received");

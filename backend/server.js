@@ -11,7 +11,7 @@ const app = express();
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, { apiVersion: "2022-11-15" });
 app.use(
     cors({
-        origin: "http://localhost:3000", 
+        origin: "http://localhost:3000",
         methods: ["GET", "POST"],
         credentials: true,
     })
@@ -57,7 +57,7 @@ app.post("/create-checkout-session", async (req, res) => {
             amount: amount,
             currency,
             status: "pending",
-            customer_email: "zuhairKhan@gmail.com",
+            customer_email: "SufiyanKhan@gmail.com",
         });
 
         res.json({ id: session.id });
@@ -122,15 +122,15 @@ app.post(
                         { upsert: true, new: true }
                     );
 
-                   
+
                     break;
                 }
-             
+
                 case "payment_intent.payment_failed": {
                     const pi = event.data.object;
-                 
+
                     const paymentIntentId = pi.id;
-                
+
                     const sessions = await stripe.checkout.sessions.list({ payment_intent: paymentIntentId, limit: 1 });
                     const session = sessions.data[0];
                     const sessionId = session?.id;
