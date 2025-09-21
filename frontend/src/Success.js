@@ -13,10 +13,10 @@ export default function Success() {
       return;
     }
 
-  fetch(`http://localhost:8000/payment-status?session_id=${encodeURIComponent(sessionId)}`)
+    fetch(`http://localhost:8000/payment-status?session_id=${encodeURIComponent(sessionId)}`)
       .then((r) => r.json())
       .then((data) => {
-        console.log("Frontend data" ,data)
+        console.log("Frontend data", data)
         if (data.error) {
           setStatus("not-found");
         } else {

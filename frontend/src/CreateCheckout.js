@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 
-const stripePromise = loadStripe("pk_test_51S9MFdSYVQa5aNM19XCcYcTbyOoXtiHVlONx49ahFguJmKkPTj1ebIxd3JggJkRqLzMVONeAvuzAqRFyr8L4mHth001FWiKntx");
+const stripePromise = loadStripe("pk_test_51Rg4GpSFqygtzggRsNIOtdppP2YXqAZIFxHTPPYEubhLIfNaeZbImeO1dOSKyzXOxMzF1VAxA58gt0HdwuU843vw009DZznF8l");
 
 export default function CreateCheckout() {
   const [loading, setLoading] = useState(false);

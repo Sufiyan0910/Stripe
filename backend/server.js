@@ -96,7 +96,7 @@ app.post(
         let event;
 
         try {
-            event = stripe.webhooks.constructEvent(req.body, sig, "whsec_342abbae0a84d4cc8e11c43091aac123a509a01579d52c3653e77b4b108e0acd");
+            event = stripe.webhooks.constructEvent(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
         } catch (err) {
             console.error("Webhook signature verification failed.", err.message);
             return res.status(400).send(`Webhook Error: ${err.message}`);
